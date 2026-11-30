@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Spring Harbor Studios — Small, useful web tools</title>
+  <title>Spring Harbor Studios</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Spring Harbor Studios makes focused web tools and is home to Half Sound Press, an imprint for the work of Hajime Okamoto." />
   <link rel="canonical" href="https://springharborstudios.com/" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="#f7f4ef" />
+  <meta name="theme-color" content="#f8f6f0" />
 
-  <meta property="og:title" content="Spring Harbor Studios — Small, useful web tools" />
-  <meta property="og:description" content="Focused tools for calendars and visual planning." />
+  <meta property="og:title" content="Spring Harbor Studios" />
+  <meta property="og:description" content="Independent software and publishing in Madison, Wisconsin." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://springharborstudios.com/" />
   <meta property="og:image" content="https://springharborstudios.com/assets/social-preview.png" />
@@ -18,138 +18,88 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Spring Harbor Studios — Small, useful web tools" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Spring Harbor Studios — Small, useful web tools" />
-  <meta name="twitter:description" content="Focused tools for calendars and visual planning." />
+  <meta name="twitter:title" content="Spring Harbor Studios" />
+  <meta name="twitter:description" content="Independent software and publishing in Madison, Wisconsin." />
   <meta name="twitter:image" content="https://springharborstudios.com/assets/social-preview.png" />
   <meta name="robots" content="index,follow" />
 
   <style>
-    :root{
-      --bg:#f7f4ef;
-      --card:#ffffff;
-      --ink:#2a2a2a;
-      --muted:#666;
-      --brand:#1769aa;
-      --brand-dark:#125487;
-      --line:#e6e1d7;
-      --radius:16px;
-      --shadow:0 6px 18px rgba(0,0,0,.06);
-      --ring:rgba(23,105,170,.32);
+    :root {
+      --paper: #f8f6f0;
+      --ink: #222820;
+      --muted: #535950;
+      --blue: #194c73;
+      --rule: #b9bcb1;
+      --serif: Georgia, "Times New Roman", serif;
     }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      color:var(--ink);
-      background:var(--bg);
-      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
-      line-height:1.6;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.55 system-ui, sans-serif;
     }
-    a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:3px}
-    a:hover{color:var(--brand-dark)}
-    a:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:3px}
-    header{padding:28px 20px;border-bottom:1px solid var(--line);background:#faf8f4}
-    .wrap{width:min(960px,calc(100% - 40px));margin:0 auto}
-    .header-row{display:flex;align-items:center;justify-content:space-between;gap:28px}
-    .brand{display:flex;align-items:center;gap:14px}
-    .brand a{color:var(--ink);text-decoration:none}
-    nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}
-    .hero{padding:48px 0 42px}
-    h1{max-width:850px;margin:0 0 14px;font-size:clamp(36px,5vw,48px);line-height:1.1}
-    h2{margin:0 0 12px;font-size:24px}
-    h3{margin:10px 0 6px;font-size:20px}
-    p.lead{max-width:70ch;margin:0;color:var(--muted);font-size:18px}
-    section[id]{scroll-margin-top:20px}
-    .card{
-      padding:22px;
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      background:var(--card);
-      box-shadow:var(--shadow);
+    a { color: var(--blue); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    .wrap { width: min(1080px, calc(100% - 64px)); margin-inline: auto; }
+    .site-nav {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      padding-block: 20px;
+      border-bottom: 1px solid var(--rule);
+      font-size: .875rem;
     }
-    .section{margin-top:28px}
-    .section-title{margin-bottom:14px}
-    .publishing-feature{
-      display:grid;
-      grid-template-columns:minmax(0,4fr) minmax(0,6fr);
-      align-items:center;
-      gap:clamp(20px,4vw,48px);
-      padding:clamp(20px,4vw,40px);
-      background:#f0f6fa;
+    .site-nav a { color: var(--ink); }
+    .masthead { padding-block: clamp(32px, 6vw, 72px); }
+    h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; }
+    h1 { font-size: clamp(3rem, 8.1vw, 7rem); line-height: .98; letter-spacing: -.06em; }
+    .masthead p { margin: 18px 0 0; font-size: clamp(1rem, 2vw, 1.25rem); }
+    .publishing {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 64px);
+      padding-block: clamp(24px, 4vw, 48px);
+      border-block: 1px solid var(--rule);
     }
-    .publishing-feature h2{
-      margin:0;
-      font-family:Georgia,serif;
-      font-size:clamp(34px,5vw,52px);
-      line-height:1.05;
+    h2 { font-size: clamp(2rem, 4.2vw, 3.35rem); line-height: 1.06; letter-spacing: -.04em; }
+    .publishing-copy { max-width: 32ch; }
+    .publishing-copy p { margin: 14px 0 16px; }
+    .publishing-art { margin: 0; }
+    .publishing-art img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: .8125rem; }
+    .projects { padding-top: clamp(34px, 6vw, 64px); }
+    .projects h2 { margin-bottom: 20px; }
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+      gap: 12px clamp(24px, 5vw, 64px);
+      border-top: 1px solid var(--rule);
+      padding-block: 22px;
     }
-    .publishing-art{margin:0}
-    .publishing-art img{
-      display:block;
-      width:100%;
-      height:auto;
-      border:1px solid #d6e6f4;
-      border-radius:10px;
+    .project h3 { font-size: 1.7rem; line-height: 1.12; }
+    .platform { margin: 5px 0 0; color: var(--muted); font-size: .85rem; }
+    .project-description { margin: 0; max-width: 60ch; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: .875rem; }
+    .contact { border-top: 1px solid var(--rule); padding-block: 28px; }
+    .contact h2 { font-size: 1.65rem; }
+    .contact p { margin: 8px 0 0; }
+    .contact a { overflow-wrap: anywhere; }
+    .footer {
+      padding-block: 20px 30px;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: .8125rem;
     }
-    .publishing-art figcaption{margin-top:6px;color:var(--muted);font-size:14px}
-    .apps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-    .app-card{display:flex;min-width:0;flex-direction:column}
-    .app-card p{margin:8px 0}
-    .app-card .clean{flex:1}
-    .kicker{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-    .badge{
-      align-self:flex-start;
-      padding:2px 10px;
-      border:1px solid #d6e6f4;
-      border-radius:999px;
-      background:#eef5fb;
-      color:#0e568a;
-      font-size:12px;
-    }
-    ul.clean{margin:8px 0;padding-left:18px}
-    .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
-    .app-card .actions{align-items:stretch;flex-direction:column}
-    .app-card .btn{width:100%}
-    .btn{
-      display:inline-flex;
-      min-height:42px;
-      align-items:center;
-      justify-content:center;
-      gap:9px;
-      padding:9px 14px;
-      border:1px solid var(--brand);
-      border-radius:11px;
-      background:var(--brand);
-      color:#fff;
-      font-weight:650;
-      line-height:1.2;
-      text-decoration:none;
-      box-shadow:var(--shadow);
-    }
-    .btn:hover{background:var(--brand-dark);color:#fff}
-    .btn--secondary{background:#fff;color:var(--brand)}
-    .btn--secondary:hover{background:#eef5fb;color:var(--brand-dark)}
-    .btn__logo{width:20px;height:20px;display:block}
-    .verification{background:#fafcff}
-    small.disclaimer{display:block;color:var(--muted)}
-    .footer{margin-top:40px;padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-    @media (max-width:800px){
-      .apps-grid{grid-template-columns:1fr}
-      .publishing-feature{grid-template-columns:1fr}
-      .header-row{align-items:flex-start;flex-direction:column;gap:18px}
-      nav{justify-content:flex-start}
-    }
-    @media (max-width:520px){
-      header{padding:22px 0}
-      .wrap{width:min(100% - 32px,960px)}
-      .hero{padding:36px 0}
-      nav{gap:10px 16px}
-      .card{padding:20px}
-      .actions{align-items:stretch;flex-direction:column}
-      .actions .btn{width:100%}
-    }
-    @media (prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto}
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .footer small { display: block; margin-top: 12px; font-size: inherit; }
+    @media (max-width: 660px) {
+      .wrap { width: calc(100% - 36px); }
+      .site-nav { justify-content: flex-start; }
+      .publishing, .project { grid-template-columns: 1fr; }
     }
   </style>
 
@@ -163,7 +113,7 @@
       "name": "Spring Harbor Studios",
       "url": "https://springharborstudios.com/",
       "email": "support@springharborstudios.com",
-      "description": "An independent developer of focused web tools for calendars and visual planning.",
+      "description": "An independent software and publishing studio in Madison, Wisconsin.",
       "sameAs": [
         "https://yearmap.app/",
         "https://windblock.app/"
@@ -206,142 +156,90 @@
   </script>
 </head>
 <body>
-  <header>
-    <div class="wrap header-row">
-      <div class="brand">
-        <div>
-          <div class="kicker">Independent developer</div>
-          <strong><a href="/">Spring Harbor Studios</a></strong>
-        </div>
-      </div>
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#publishing">Publishing</a>
-        <a href="#apps">Apps</a>
-        <a href="#support">Support</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
-      </nav>
-    </div>
+  <header class="wrap">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#publishing">Publishing</a>
+      <a href="#apps">Apps</a>
+      <a href="#support">Contact</a>
+    </nav>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <h1>Small, useful web tools for specific interests</h1>
-      <p class="lead">
-        Spring Harbor Studios makes focused tools that solve a clear problem without adding unnecessary complexity.
-        Our current projects help people protect time, plan visually, and simplify everyday bookkeeping.
-      </p>
+    <section id="about" class="masthead">
+      <h1>Spring Harbor Studios</h1>
+      <p>An independent software and publishing studio in Madison, Wisconsin.</p>
     </section>
 
-    <section id="about" class="card">
-      <h2>About</h2>
-      <p>
-        Based in Madison, Wisconsin, Spring Harbor Studios is an independent developer creating straightforward web utilities.
-        Our projects are intentionally compact, easy to use, and clear about how they handle your data.
-        For questions or support, email
-        <a href="mailto:support@springharborstudios.com">support@springharborstudios.com</a>.
-      </p>
-    </section>
-
-    <section id="publishing" class="card section publishing-feature">
-      <div>
-        <h2>Half Sound Press</h2>
-        <p>Half Sound Press is our new publishing imprint dedicated to the work of Hajime Okamoto.</p>
-        <div class="actions">
-          <a class="btn" href="https://halfsoundpress.com/">Visit Half Sound Press</a>
-        </div>
+    <section id="publishing" class="publishing" aria-labelledby="publishing-title">
+      <div class="publishing-copy">
+        <h2 id="publishing-title">Half Sound Press</h2>
+        <p>Our publishing imprint for the work of Hajime Okamoto.</p>
+        <a href="https://halfsoundpress.com/">Visit Half Sound Press</a>
       </div>
       <figure class="publishing-art">
         <img src="/assets/half-sound-press-katsuo.jpg" width="1100" height="825"
-             alt="A vivid blue skipjack tuna above Japanese calligraphy" decoding="async" />
+             alt="A blue skipjack tuna above Japanese calligraphy" decoding="async" />
         <figcaption><cite>Katsuo (Skipjack Tuna)</cite> by Hajime Okamoto</figcaption>
       </figure>
     </section>
 
-    <section id="apps" class="section">
-      <h2 class="section-title">Our Tools</h2>
-      <div class="apps-grid">
-        <article class="card app-card">
-          <div class="badge">Google Calendar™ add-on</div>
-          <h3>Windblock</h3>
-          <p>
-            Watches the wind forecast and automatically protects matching hours in a dedicated Google Calendar™.
-            Choose the location, wind threshold, active hours, and forecast horizon.
-          </p>
-          <ul class="clean">
-            <li>Weather forecasts provided by Visual Crossing</li>
-            <li>Refreshes every four hours</li>
-            <li>Free, with no separate account</li>
-          </ul>
-          <div class="actions">
-            <a class="btn" href="https://workspace.google.com/marketplace/app/windblock/316156391256" rel="noopener noreferrer">
-              <img class="btn__logo" src="/assets/windblock-64.png" alt="" />
-              Install
-            </a>
-            <a class="btn btn--secondary" href="https://windblock.app/">Learn more</a>
+    <section id="apps" class="projects">
+      <h2>Apps</h2>
+      <article class="project">
+        <div>
+          <h3><a href="https://windblock.app/">Windblock</a></h3>
+          <p class="platform">Google Calendar&trade; add-on</p>
+        </div>
+        <div>
+          <p class="project-description">Block off time in Google Calendar when the wind forecast meets your criteria. Forecasts come from Visual Crossing and refresh every four hours.</p>
+          <div class="project-links">
+            <a href="https://workspace.google.com/marketplace/app/windblock/316156391256">Install Windblock</a>
+            <a href="https://windblock.app/support/">Windblock support</a>
           </div>
-        </article>
-
-        <article class="card app-card">
-          <div class="badge">Chrome™ extension</div>
-          <h3>YearMap</h3>
-          <p>
-            A year-at-a-glance planner for Chrome™ with range selection, category lanes, notes, day totals, and local ICS export.
-          </p>
-          <ul class="clean">
-            <li>Runs in your new tab or a regular tab</li>
-            <li>Chrome storage with optional device sync</li>
-            <li>No account or extension tracking</li>
-          </ul>
-          <div class="actions">
-            <a class="btn" href="https://chromewebstore.google.com/detail/yearmap/mhjlipallhabmljhgibfiadncacficao" rel="noopener noreferrer">Add to Chrome</a>
-            <a class="btn btn--secondary" href="https://yearmap.app/">Learn more</a>
+        </div>
+      </article>
+      <article class="project">
+        <div>
+          <h3><a href="https://yearmap.app/">YearMap</a></h3>
+          <p class="platform">Chrome&trade; extension</p>
+        </div>
+        <div>
+          <p class="project-description">See the whole year in one tab. Mark date ranges, organize them into categories, add notes, and export to your calendar.</p>
+          <div class="project-links">
+            <a href="https://chromewebstore.google.com/detail/yearmap/mhjlipallhabmljhgibfiadncacficao">Add YearMap to Chrome</a>
+            <a href="https://yearmap.app/support/">YearMap support</a>
           </div>
-        </article>
-
-        <article class="card app-card">
-          <div class="badge">Chrome™ extension</div>
-          <h3>Paredo for QuickBooks Online</h3>
-          <p>A calmer interface for everyday bookkeeping. Reduce visual clutter, hide supported promotions, and choose which optional controls appear.</p>
-          <ul class="clean"><li>Cleaner layouts across supported screens</li><li>Display preferences saved locally</li><li>14 days free, then US$24/year</li></ul>
-          <div class="actions"><a class="btn" href="https://chromewebstore.google.com/detail/paredo-for-quickbooks-onl/edfmgjiomglckbgdeckoifindgncdonn">Add to Chrome</a><a class="btn btn--secondary" href="https://getparedo.app/">Learn more at GetParedo.app</a></div>
-        </article>
-
-      </div>
+        </div>
+      </article>
+      <article class="project">
+        <div>
+          <h3><a href="https://getparedo.app/">Paredo for QuickBooks Online</a></h3>
+          <p class="platform">Chrome&trade; extension</p>
+        </div>
+        <div>
+          <p class="project-description">Hide promotions and optional controls on supported QuickBooks Online screens. Free for 14 days, then US$24 per year.</p>
+          <div class="project-links">
+            <a href="https://chromewebstore.google.com/detail/paredo-for-quickbooks-onl/edfmgjiomglckbgdeckoifindgncdonn">Add Paredo to Chrome</a>
+            <a href="https://getparedo.app/support/">Paredo support</a>
+          </div>
+        </div>
+      </article>
     </section>
 
-    <section id="support" class="card section">
-      <h2>Support &amp; Contact</h2>
-      <p>
-        For general questions, product support, or issue reports, email
-        <a href="mailto:support@springharborstudios.com">support@springharborstudios.com</a>.
-        We do our best to respond within two business days. Product-specific help is also available from the
-        <a href="https://windblock.app/support/">Windblock support page</a>,
-        <a href="https://yearmap.app/support/">YearMap support page</a>, and
-        <a href="https://getparedo.app/support/">Paredo support page</a>.
-      </p>
+    <section id="support" class="contact">
+      <h2>Contact</h2>
+      <p><a href="mailto:support@springharborstudios.com">support@springharborstudios.com</a></p>
     </section>
-
-    <section class="card section verification">
-      <h2>Official Developer Site</h2>
-      <p>
-        This is the official developer home for Spring Harbor Studios. It provides authoritative links to our current products,
-        support resources, privacy policy, and terms.
-      </p>
-    </section>
-
-    <section class="card section" aria-label="Trademark notices">
-      <small class="disclaimer">
-        Google™, Google Account™, Google Calendar™, Google Workspace Marketplace™, Chrome™, and Chrome Web Store™ are trademarks of Google LLC.
-        Neatnik™ is a trademark of its respective owner. All other trademarks are the property of their respective owners.
-      </small>
-    </section>
-
-    <footer class="footer">
-      © <span id="year"></span> Spring Harbor Studios · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a>
-    </footer>
   </main>
+
+  <footer class="wrap footer">
+    <div class="footer-links">
+      <span>&copy; <span id="year">2026</span> Spring Harbor Studios</span>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+    <small>Google, Google Calendar, Google Workspace Marketplace, Chrome, and Chrome Web Store are trademarks of Google LLC.</small>
+  </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
