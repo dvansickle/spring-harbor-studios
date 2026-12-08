@@ -69,6 +69,9 @@
     h2 { font-size: clamp(2rem, 4.2vw, 3.35rem); line-height: 1.06; }
     .publishing-copy { max-width: 32ch; }
     .publishing-copy p { margin: 14px 0 16px; }
+    .project-identity { display: flex; align-items: center; gap: 12px; }
+    .project-icon { display: block; flex: 0 0 auto; width: 44px; height: 44px; object-fit: contain; }
+    .press-thumbnail { width: 60px; height: 45px; }
     .publishing-art { margin: 0; }
     .publishing-art img { display: block; width: 100%; height: auto; }
     figcaption { margin-top: 8px; color: var(--muted); font-size: .8125rem; }
@@ -179,7 +182,10 @@
 
     <section id="publishing" class="publishing" aria-labelledby="publishing-title">
       <div class="publishing-copy">
-        <h2 id="publishing-title">Half Sound Press</h2>
+        <div class="project-identity">
+          <img class="project-icon press-thumbnail" src="/assets/half-sound-press-ise-ebi.jpg" width="60" height="45" alt="" />
+          <h2 id="publishing-title">Half Sound Press</h2>
+        </div>
         <p>Through Half Sound Press, we publish prints by Hajime Okamoto.</p>
         <a href="https://halfsoundpress.com/">Visit Half Sound Press</a>
       </div>
@@ -193,9 +199,12 @@
     <section id="apps" class="projects">
       <h2>Software</h2>
       <article class="project">
-        <div>
-          <h3><a href="https://windblock.app/">Windblock</a></h3>
-          <p class="platform">Google Calendar&trade; add-on</p>
+        <div class="project-identity">
+          <img class="project-icon" src="/assets/windblock-icon.png" width="44" height="44" alt="" />
+          <div>
+            <h3><a href="https://windblock.app/">Windblock</a></h3>
+            <p class="platform">Google Calendar&trade; add-on</p>
+          </div>
         </div>
         <div>
           <p class="project-description">Block off time in Google Calendar when the wind forecast meets your criteria. Forecasts come from Visual Crossing and refresh every four hours.</p>
@@ -206,9 +215,12 @@
         </div>
       </article>
       <article class="project">
-        <div>
-          <h3><a href="https://yearmap.app/">YearMap</a></h3>
-          <p class="platform">Chrome&trade; extension</p>
+        <div class="project-identity">
+          <img class="project-icon" src="/assets/yearmap-icon.png" width="44" height="44" alt="" />
+          <div>
+            <h3><a href="https://yearmap.app/">YearMap</a></h3>
+            <p class="platform">Chrome&trade; extension</p>
+          </div>
         </div>
         <div>
           <p class="project-description">See the whole year in one tab. Mark date ranges, organize them into categories, add notes, and export to your calendar.</p>
@@ -219,9 +231,12 @@
         </div>
       </article>
       <article class="project">
-        <div>
-          <h3><a href="https://getparedo.app/">Paredo for QuickBooks Online</a></h3>
-          <p class="platform">Chrome&trade; extension</p>
+        <div class="project-identity">
+          <img class="project-icon" src="/assets/paredo-icon.webp" width="44" height="44" alt="" />
+          <div>
+            <h3><a href="https://getparedo.app/">Paredo for QuickBooks Online</a></h3>
+            <p class="platform">Chrome&trade; extension</p>
+          </div>
         </div>
         <div>
           <p class="project-description">Hide promotions and optional controls on supported QuickBooks Online screens. Free for 14 days, then US$24 per year.</p>
