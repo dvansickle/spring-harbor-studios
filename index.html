@@ -44,34 +44,38 @@
     a:hover { text-decoration-thickness: 2px; }
     a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
     .wrap { width: min(1080px, calc(100% - 64px)); margin-inline: auto; }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 24px;
+      padding-block: 8px;
+    }
     .site-nav {
       display: flex;
       justify-content: flex-end;
       flex-wrap: wrap;
       gap: 8px 24px;
-      padding-block: 20px;
-      border-bottom: 1px solid var(--rule);
       font-size: .875rem;
     }
     .site-nav a { color: var(--ink); }
-    .masthead { padding-block: clamp(28px, 5vw, 56px); text-align: center; }
     h1, h2, h3 { margin: 0; font-family: var(--studio-display); font-weight: 500; }
-    .studio-logo { display: block; width: min(100%, 680px); height: auto; margin-inline: auto; }
-    .masthead p { margin: 8px auto 0; font-size: clamp(1.125rem, 2vw, 1.375rem); }
+    .masthead h1 { flex: 0 1 300px; min-width: 0; }
+    .studio-logo { display: block; width: min(100%, 300px); height: auto; }
+    .site-intro { margin: 0; padding-block: 0 16px; font-size: 1rem; }
     .publishing {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
       align-items: center;
       gap: clamp(24px, 5vw, 64px);
-      padding-block: clamp(24px, 4vw, 48px);
+      padding-block: clamp(20px, 3vw, 36px);
       border-block: 1px solid var(--rule);
     }
     h2 { font-size: clamp(2rem, 4.2vw, 3.35rem); line-height: 1.06; }
-    .publishing-copy { max-width: 32ch; }
-    .publishing-copy p { margin: 14px 0 16px; }
+    .publishing-copy p { max-width: 32ch; margin: 14px 0 16px; }
     .project-identity { display: flex; align-items: center; gap: 12px; }
     .project-icon { display: block; flex: 0 0 auto; width: 44px; height: 44px; object-fit: contain; }
-    .press-thumbnail { width: 60px; height: 45px; }
     .publishing-art { margin: 0; }
     .publishing-art img { display: block; width: 100%; height: auto; }
     figcaption { margin-top: 8px; color: var(--muted); font-size: .8125rem; }
@@ -102,8 +106,8 @@
     .footer small { display: block; margin-top: 12px; font-size: inherit; }
     @media (max-width: 660px) {
       .wrap { width: calc(100% - 36px); }
-      .site-nav { justify-content: flex-start; }
-      .studio-logo { width: min(100%, 350px); }
+      .site-nav { justify-content: flex-start; padding-bottom: 6px; }
+      .studio-logo { width: min(100%, 260px); }
       .publishing, .project { grid-template-columns: 1fr; }
     }
   </style>
@@ -161,29 +165,25 @@
   </script>
 </head>
 <body>
-  <header class="wrap">
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="#publishing">Publishing</a>
-      <a href="#apps">Software</a>
-      <a href="#support">Contact</a>
-    </nav>
+  <header class="wrap" id="about">
+    <div class="masthead">
+      <h1>
+        <img class="studio-logo" src="/assets/studio-logo-horizontal.svg" width="957" height="304" alt="Spring Harbor Studios" />
+      </h1>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#publishing">Publishing</a>
+        <a href="#apps">Software</a>
+        <a href="#support">Contact</a>
+      </nav>
+    </div>
+    <p class="site-intro">An independent studio for publishing and digital projects, based in Madison, Wisconsin.</p>
   </header>
 
   <main class="wrap">
-    <section id="about" class="masthead">
-      <h1>
-        <picture>
-          <source media="(max-width: 660px)" srcset="/assets/studio-logo-stacked.svg" width="809" height="481" />
-          <img class="studio-logo" src="/assets/studio-logo-horizontal.svg" width="957" height="304" alt="Spring Harbor Studios" />
-        </picture>
-      </h1>
-      <p>An independent studio for publishing and digital projects, based in Madison, Wisconsin.</p>
-    </section>
-
     <section id="publishing" class="publishing" aria-labelledby="publishing-title">
       <div class="publishing-copy">
         <div class="project-identity">
-          <img class="project-icon press-thumbnail" src="/assets/half-sound-press-ise-ebi.jpg" width="60" height="45" alt="" />
+          <img class="project-icon" src="/assets/half-sound-press-coral.png" width="44" height="44" alt="" />
           <h2 id="publishing-title">Half Sound Press</h2>
         </div>
         <p>Through Half Sound Press, we publish prints by Hajime Okamoto.</p>
