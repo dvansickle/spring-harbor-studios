@@ -3,12 +3,21 @@
   <defs>
     <linearGradient id="fade" x1="0" y1=".8" x2="1" y2=".18">
       <stop stop-color="#557e8d" stop-opacity="0"/>
-      <stop offset=".48" stop-color="#557e8d" stop-opacity=".24"/>
-      <stop offset=".8" stop-color="#557e8d" stop-opacity=".26"/>
-      <stop offset="1" stop-color="#557e8d" stop-opacity=".06"/>
+      <stop offset=".48" stop-color="#557e8d" stop-opacity=".13"/>
+      <stop offset=".8" stop-color="#557e8d" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#557e8d" stop-opacity=".04"/>
     </linearGradient>
+    <linearGradient id="edge-fade" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".18" stop-color="white"/>
+      <stop offset=".83" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="soft-edges" maskUnits="userSpaceOnUse" x="275" y="120" width="870" height="680">
+      <rect x="275" y="120" width="870" height="680" fill="url(#edge-fade)"/>
+    </mask>
   </defs>
-  <g fill="none" stroke="url(#fade)" stroke-width="1.6" stroke-linejoin="round">
+  <g mask="url(#soft-edges)" fill="none" stroke="url(#fade)" stroke-width="1.6" stroke-linejoin="round">
     <path d="M310 514 C343 484 370 478 393 492 S429 465 465 467 514 481 541 441 579 390 612 355 678 321 722 302 770 294 806 306 834 317 845 339 882 354 908 321 955 271 989 276 1073 301 1044 344 1012 419 1068 432 1121 506 1112 552 1098 612 1068 646 1031 726 976 759 869 780 832 767 750 777 723 735 751 691 787 673 752 661 716 664 673 624 642 614 596 663 568 676 519 735 473 741 396 712 380 686 337 663 319 621 293 547 310 514Z"/>
     <path d="M330 521 C356 493 376 493 399 504 S442 473 472 476 525 483 550 446 589 400 624 365 684 334 726 313 776 307 809 318 827 331 849 349 888 370 919 335 964 286 994 291 1048 307 1035 344 996 421 1048 435 1107 494 1096 547 1085 600 1053 639 1021 719 966 747 866 771 831 758 774 759 752 729 769 690 797 670 767 648 733 650 681 620 651 611 590 648 562 674 515 711 479 726 414 703 389 674 343 643 331 607 310 550 330 521Z"/>
     <path d="M350 523 C372 502 389 502 407 511 S443 481 475 483 527 493 558 456 600 403 638 374 694 350 731 328 770 322 808 330 840 345 855 364 893 388 928 347 977 303 1001 307 1037 326 1021 355 987 427 1032 446 1080 495 1077 544 1062 590 1039 628 1007 706 955 735 866 760 832 749 788 745 779 718 805 691 812 669 779 635 740 637 685 612 660 601 615 618 576 647 529 684 493 708 435 698 408 676 360 649 352 603 333 549 350 523Z"/>
