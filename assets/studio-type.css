@@ -1,0 +1,19 @@
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("alegreya-sans.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans SC";
+  src: url("alegreya-sans-sc-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  --studio-text: "Alegreya Sans", system-ui, sans-serif;
+  --studio-display: "Alegreya Sans SC", var(--studio-text);
+  --studio-lake: #2e3a46;
+}
