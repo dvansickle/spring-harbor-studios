@@ -52,15 +52,27 @@
     }
     .mast{border-bottom:1px solid #8b9284;align-items:center}
     .mast .logo{width:clamp(255px,34vw,400px)}
-    main { position: relative; isolation: isolate; }
-    main::before {
+    .spread {
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+    }
+    .spread::before {
       content: "";
       position: absolute;
-      inset: 7rem 0 0;
+      top: 50%;
+      left: var(--contour-center, 63%);
+      width: max(100%, 38rem);
+      aspect-ratio: 1;
       z-index: -1;
       pointer-events: none;
-      background: url("/assets/lake-mendota-contours.svg?v=2") right -3rem top / clamp(37rem, 80vw, 78rem) auto repeat-y;
+      background: url("/assets/lake-mendota-contours.svg?v=2") center / contain no-repeat;
+      transform: translate(-50%, -50%) rotate(var(--contour-angle, 0deg));
     }
+    .spread:nth-of-type(even) { --contour-center: 42%; }
+    .spread:nth-of-type(2) { --contour-angle: 90deg; }
+    .spread:nth-of-type(3) { --contour-angle: 180deg; }
+    .spread:nth-of-type(4) { --contour-angle: 270deg; }
     .hero{padding:clamp(1.2rem,2.4vw,2rem) 0;display:grid;grid-template-columns:1fr minmax(180px,17rem);align-items:center;gap:.7rem 2rem}
     h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.15}
     h1{font-size:clamp(2.35rem,4.9vw,4.25rem)}
@@ -74,7 +86,7 @@
     .project{font-weight:700;color:#8b3b23;margin-bottom:.9rem}
     h2{font-size:clamp(1.75rem,3.35vw,3.15rem);max-width:28ch;margin-bottom:.75rem}
     .description{max-width:38ch;margin-bottom:.85rem}
-    @media(max-width:550px){main::before{top:8rem;background-position:right -11rem top}.mast{align-items:flex-start;flex-direction:column}
+    @media(max-width:550px){.mast{align-items:flex-start;flex-direction:column}
     .mast nav{justify-content:flex-start}}
     @media(max-width:700px){.hero,.spread,.spread:nth-of-type(even){grid-template-columns:1fr}
     .spread:nth-of-type(even) figure{order:0}}
